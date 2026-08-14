@@ -168,3 +168,4 @@ El frontend quedará accesible en `http://localhost:5173` (o el puerto que indiq
 ---
 
 Con esto tendrás un README técnico completo para clonar, configurar y ejecutar el proyecto localmente y para despliegue.
+"# Farmacia" 

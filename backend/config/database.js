@@ -5,6 +5,7 @@ types.setTypeParser(1700, (value) => (value === null ? null : parseFloat(value))
 types.setTypeParser(20, (value) => (value === null ? null : parseInt(value, 10)));
 
 const connectionString =
+    process.env.DATABASE_PUBLIC_URL ||
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
     process.env.POSTGRES_PUBLIC_URL ||
@@ -29,9 +30,9 @@ const pool = new Pool({
 
 pool.connect()
     .then((client) => {
-        const host = connectionString ? 'DATABASE_URL' : baseConfig.host;
-        const port = connectionString ? 'DATABASE_URL' : baseConfig.port;
-        const database = connectionString ? 'DATABASE_URL' : baseConfig.database;
+        const host = connectionString ? 'connectionString' : baseConfig.host;
+        const port = connectionString ? 'connectionString' : baseConfig.port;
+        const database = connectionString ? 'connectionString' : baseConfig.database;
 
         console.log(`✅ Conexión exitosa a PostgreSQL (${host}:${port}/${database})`);
         client.release();

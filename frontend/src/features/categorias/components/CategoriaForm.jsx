@@ -23,30 +23,30 @@ const CategoriaForm = ({ initialData, onSubmit, onCancel }) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="input-label">
           Nombre *
         </label>
         <input
           {...register('nombre')}
           type="text"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="input-field"
         />
         {errors.nombre && (
-          <p className="text-sm text-red-600 mt-1">{errors.nombre.message}</p>
+          <p className="text-sm text-rose-400 mt-1.5">{errors.nombre.message}</p>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="input-label">
           Descripción
         </label>
         <textarea
           {...register('descripcion')}
           rows="3"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+          className="input-field"
         />
         {errors.descripcion && (
-          <p className="text-sm text-red-600 mt-1">{errors.descripcion.message}</p>
+          <p className="text-sm text-rose-400 mt-1.5">{errors.descripcion.message}</p>
         )}
       </div>
 
@@ -54,13 +54,15 @@ const CategoriaForm = ({ initialData, onSubmit, onCancel }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition"
+          className="btn-secondary"
         >
           Cancelar
         </button>
         <button
           type="submit"
-          className="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white
+            bg-gradient-to-r from-violet-500 to-fuchsia-500 shadow-soft transition-all duration-300 ease-out
+            hover:shadow-glow-violet hover:-translate-y-0.5 active:translate-y-0"
         >
           {initialData ? 'Actualizar' : 'Crear'}
         </button>

@@ -2,10 +2,11 @@
 -- Crea la base de datos manualmente y conéctate a ella antes de ejecutar este archivo.
 -- Ejemplo:
 
-CREATE DATABASE IF NOT EXISTS farmacia_db;
-
--- Seleccionar Base de datos
-\c farmacia_db;
+-- NOTA: Cree la base de datos `farmacia_db` manualmente y conéctese a ella
+-- antes de ejecutar este script. Se eliminó la instrucción
+-- `CREATE DATABASE IF NOT EXISTS` y el meta-comando `\c` porque
+-- pueden causar errores según cómo se ejecute este archivo (cliente SQL
+-- vs. psql). Si desea crear la BD desde SQL, hágalo por separado.
 
 -- Tipo ENUM para roles
 DO $$

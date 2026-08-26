@@ -1,8 +1,18 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../auth/context/AuthContext';
 import { authService } from '../../auth/authService';
-import { User, Mail, Calendar, Shield } from 'lucide-react';
+import { User, Mail, Calendar, Shield, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  show: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] },
+  }),
+};
 
 const Perfil = () => {
   const { usuario } = useAuth();
@@ -26,96 +36,126 @@ const Perfil = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="spinner spinner-lg" />
       </div>
     );
   }
 
+  const initials = (perfil?.nombre || '?')
+    .split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+  const infoItems = [
+    { icon: User, label: 'Nombre', value: perfil?.nombre },
+    { icon: Mail, label: 'Email', value: perfil?.email },
+    {
+      icon: Shield,
+      label: 'Rol',
+      value: (
+        <span className={`badge ${perfil?.rol === 'admin' ? 'badge-info' : 'badge-success'}`}>
+          {perfil?.rol === 'admin' ? 'Administrador' : 'Usuario'}
+        </span>
+      ),
+    },
+    {
+      icon: Calendar,
+      label: 'Miembro desde',
+      value: perfil?.created_at
+        ? new Date(perfil.created_at).toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })
+        : 'N/A',
+    },
+  ];
+
+  const stats = [
+    { label: 'Rol', value: perfil?.rol === 'admin' ? 'Administrador' : 'Usuario', className: 'from-cyan-400/10 to-cyan-400/5 text-cyan-300' },
+    { label: 'ID de Usuario', value: `#${perfil?.id}`, className: 'from-emerald-400/10 to-emerald-400/5 text-emerald-300' },
+    { label: 'Estado', value: 'Activo', className: 'from-violet-400/10 to-violet-400/5 text-violet-300' },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 px-6 py-8">
-          <div className="flex items-center">
-            <div className="bg-white rounded-full p-3">
-              <User className="h-12 w-12 text-blue-600" />
-            </div>
-            <div className="ml-4">
-              <h1 className="text-2xl font-bold text-white">{perfil?.nombre}</h1>
-              <p className="text-blue-100">Mi Perfil</p>
+      <motion.div
+        initial="hidden"
+        animate="show"
+        custom={0}
+        variants={fadeUp}
+        className="card"
+      >
+        <div className="relative bg-gradient-brand px-6 py-10 overflow-hidden">
+          <div className="bg-blobs">
+            <div className="blob top-[-40%] left-[10%] h-64 w-64 bg-white opacity-20" />
+            <div className="blob bottom-[-50%] right-[5%] h-64 w-64 bg-cyan-300 opacity-20" style={{ animationDelay: '2s' }} />
+          </div>
+          <div className="scan-overlay" />
+          <div className="relative flex items-center">
+            <motion.div
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="h-20 w-20 rounded-2xl bg-ink-950/80 shadow-glow flex items-center justify-center text-2xl font-display font-extrabold text-primary-600 ring-4 ring-white/20"
+            >
+              {initials}
+            </motion.div>
+            <div className="ml-5">
+              <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-ink-950 flex items-center gap-2">
+                {perfil?.nombre}
+                <Sparkles className="h-5 w-5 text-ink-950/70" />
+              </h1>
+              <p className="text-ink-950/70 font-semibold">Mi Perfil</p>
             </div>
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="flex items-center space-x-3">
-              <User className="h-5 w-5 text-gray-400" />
-              <div>
-                <p className="text-sm text-gray-500">Nombre</p>
-                <p className="font-medium">{perfil?.nombre}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3">
-              <Mail className="h-5 w-5 text-gray-400" />
-              <div>
-                <p className="text-sm text-gray-500">Email</p>
-                <p className="font-medium">{perfil?.email}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3">
-              <Shield className="h-5 w-5 text-gray-400" />
-              <div>
-                <p className="text-sm text-gray-500">Rol</p>
-                <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                  perfil?.rol === 'admin' 
-                    ? 'bg-purple-100 text-purple-800' 
-                    : 'bg-gray-100 text-gray-800'
-                }`}>
-                  {perfil?.rol === 'admin' ? 'Administrador' : 'Usuario'}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-3">
-              <Calendar className="h-5 w-5 text-gray-400" />
-              <div>
-                <p className="text-sm text-gray-500">Miembro desde</p>
-                <p className="font-medium">
-                  {perfil?.created_at 
-                    ? new Date(perfil.created_at).toLocaleDateString('es-ES', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                      })
-                    : 'N/A'}
-                </p>
-              </div>
-            </div>
+            {infoItems.map((info, i) => (
+              <motion.div
+                key={info.label}
+                initial="hidden"
+                animate="show"
+                custom={i + 1}
+                variants={fadeUp}
+                className="flex items-center space-x-3 p-3 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                <div className="flex-shrink-0 h-10 w-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+                  <info.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-slate-400">{info.label}</p>
+                  <p className="font-semibold text-white">{info.value}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          <div className="border-t pt-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Estadísticas</h3>
+          <div className="border-t border-white/10 pt-6">
+            <h3 className="text-lg font-display font-bold text-white mb-4">Estadísticas</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div className="bg-blue-50 p-4 rounded-lg">
-                <p className="text-sm text-blue-600">Rol</p>
-                <p className="text-lg font-bold text-blue-900">
-                  {perfil?.rol === 'admin' ? 'Administrador' : 'Usuario'}
-                </p>
-              </div>
-              <div className="bg-green-50 p-4 rounded-lg">
-                <p className="text-sm text-green-600">ID de Usuario</p>
-                <p className="text-lg font-bold text-green-900">#{perfil?.id}</p>
-              </div>
-              <div className="bg-purple-50 p-4 rounded-lg">
-                <p className="text-sm text-purple-600">Estado</p>
-                <p className="text-lg font-bold text-purple-900">Activo</p>
-              </div>
+              {stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  initial="hidden"
+                  animate="show"
+                  custom={i + 5}
+                  variants={fadeUp}
+                  whileHover={{ y: -4 }}
+                  className={`bg-gradient-to-br ${s.className} p-4 rounded-xl border border-white/10`}
+                >
+                  <p className="text-sm opacity-80">{s.label}</p>
+                  <p className="text-lg font-display font-bold mt-0.5">{s.value}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

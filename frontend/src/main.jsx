@@ -10,31 +10,36 @@ const toastConfig = {
   position: 'top-right',
   duration: 4000,
   style: {
-    background: '#363636',
-    color: '#fff',
+    background: 'rgba(7, 10, 18, 0.92)',
+    color: '#e2f8ff',
     padding: '16px',
-    borderRadius: '8px',
-    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+    borderRadius: '12px',
+    border: '1px solid rgba(0, 229, 255, 0.25)',
+    boxShadow: '0 20px 60px -15px rgba(0, 229, 255, 0.35), 0 0 0 1px rgba(255,255,255,0.03)',
+    backdropFilter: 'blur(16px)',
+    fontFamily: '"Rajdhani", system-ui, sans-serif',
+    fontWeight: 600,
+    letterSpacing: '0.02em',
   },
   success: {
     duration: 3000,
     iconTheme: {
-      primary: '#4ade80',
-      secondary: '#fff',
+      primary: '#00ff9d',
+      secondary: '#070a12',
     },
   },
   error: {
     duration: 4000,
     iconTheme: {
-      primary: '#ef4444',
-      secondary: '#fff',
+      primary: '#ff2d55',
+      secondary: '#070a12',
     },
   },
   loading: {
     duration: 2000,
     iconTheme: {
-      primary: '#3b82f6',
-      secondary: '#fff',
+      primary: '#00e5ff',
+      secondary: '#070a12',
     },
   },
 };

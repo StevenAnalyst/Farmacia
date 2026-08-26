@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "start": "node scripts/startPreview.mjs",
+    "start": "vite preview --host 0.0.0.0 --port $PORT",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^5.4.0",
     "axios": "^1.18.1",
     "date-fns": "^4.4.0",
+    "framer-motion": "^13.1.0",
     "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

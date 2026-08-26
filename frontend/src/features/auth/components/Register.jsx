@@ -4,8 +4,9 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import toast from 'react-hot-toast';
+import { motion } from 'framer-motion';
 import { authService } from '../authService';
-import { Pill } from 'lucide-react';
+import { Pill, User, Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from 'lucide-react';
 
 const schema = yup.object({
   nombre: yup.string().required('Nombre requerido').min(3, 'Mínimo 3 caracteres'),
@@ -16,9 +17,24 @@ const schema = yup.object({
     .required('Confirmar contraseña'),
 });
 
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07, delayChildren: 0.1 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+};
+
 const Register = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: yupResolver(schema),
   });
@@ -41,109 +57,172 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-2xl">
-        <div className="text-center">
-          <div className="flex justify-center">
-            <div className="bg-blue-100 p-3 rounded-full">
-              <Pill className="h-12 w-12 text-blue-600" />
-            </div>
-          </div>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900">
-            Crear Cuenta
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Regístrate para comenzar
-          </p>
-        </div>
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
+      {/* Fondo animado */}
+      <div className="bg-blobs">
+        <div className="blob top-[-15%] right-[-5%] h-[420px] w-[420px] bg-violet-600 animate-blob" />
+        <div className="blob bottom-[-10%] left-[-10%] h-[380px] w-[380px] bg-cyan-400 animate-blob" style={{ animationDelay: '2s' }} />
+        <div className="blob top-[30%] left-[30%] h-[360px] w-[360px] bg-fuchsia-500 animate-blob" style={{ animationDelay: '4s' }} />
+      </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit(onSubmit)}>
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="nombre" className="block text-sm font-medium text-gray-700">
+      <motion.div
+        initial="hidden"
+        animate="show"
+        variants={container}
+        className="relative max-w-md w-full"
+      >
+        <motion.div
+          variants={item}
+          className="glass relative rounded-3xl shadow-glow-violet p-8 sm:p-10 overflow-hidden"
+        >
+          <div className="scan-overlay" />
+          <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-primary-400/10" />
+          <motion.div variants={item} className="relative text-center">
+            <div className="flex justify-center">
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                className="bg-gradient-brand p-4 rounded-2xl shadow-glow-violet"
+              >
+                <Pill className="h-9 w-9 text-ink-950" />
+              </motion.div>
+            </div>
+            <h2 className="mt-5 text-3xl font-display font-extrabold tracking-widest text-white">
+              CREAR <span className="bg-clip-text text-transparent bg-gradient-brand">CUENTA</span>
+            </h2>
+            <p className="mt-2 text-sm text-slate-400">
+              Regístrate para comenzar a gestionar tu farmacia
+            </p>
+          </motion.div>
+
+          <form className="mt-8 space-y-4" onSubmit={handleSubmit(onSubmit)}>
+            <motion.div variants={item}>
+              <label htmlFor="nombre" className="input-label">
                 Nombre Completo
               </label>
-              <input
-                {...register('nombre')}
-                id="nombre"
-                type="text"
-                placeholder="Juan Pérez"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              <div className="relative">
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input
+                  {...register('nombre')}
+                  id="nombre"
+                  type="text"
+                  placeholder="Juan Pérez"
+                  className="input-field pl-11"
+                />
+              </div>
               {errors.nombre && (
-                <p className="mt-1 text-sm text-red-600">{errors.nombre.message}</p>
+                <p className="mt-1.5 text-sm text-rose-400 animate-shake">{errors.nombre.message}</p>
               )}
-            </div>
+            </motion.div>
 
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <motion.div variants={item}>
+              <label htmlFor="email" className="input-label">
                 Email
               </label>
-              <input
-                {...register('email')}
-                id="email"
-                type="email"
-                placeholder="ejemplo@correo.com"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input
+                  {...register('email')}
+                  id="email"
+                  type="email"
+                  placeholder="ejemplo@correo.com"
+                  className="input-field pl-11"
+                />
+              </div>
               {errors.email && (
-                <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                <p className="mt-1.5 text-sm text-rose-400 animate-shake">{errors.email.message}</p>
               )}
-            </div>
+            </motion.div>
 
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <motion.div variants={item}>
+              <label htmlFor="password" className="input-label">
                 Contraseña
               </label>
-              <input
-                {...register('password')}
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              <div className="relative">
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input
+                  {...register('password')}
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="••••••••"
+                  className="input-field pl-11 pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
               {errors.password && (
-                <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+                <p className="mt-1.5 text-sm text-rose-400 animate-shake">{errors.password.message}</p>
               )}
-            </div>
+            </motion.div>
 
-            <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+            <motion.div variants={item}>
+              <label htmlFor="confirmPassword" className="input-label">
                 Confirmar Contraseña
               </label>
-              <input
-                {...register('confirmPassword')}
-                id="confirmPassword"
-                type="password"
-                placeholder="••••••••"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              <div className="relative">
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <input
+                  {...register('confirmPassword')}
+                  id="confirmPassword"
+                  type={showConfirm ? 'text' : 'password'}
+                  placeholder="••••••••"
+                  className="input-field pl-11 pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm((v) => !v)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
               {errors.confirmPassword && (
-                <p className="mt-1 text-sm text-red-600">{errors.confirmPassword.message}</p>
+                <p className="mt-1.5 text-sm text-rose-400 animate-shake">{errors.confirmPassword.message}</p>
               )}
-            </div>
-          </div>
+            </motion.div>
 
-          <div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
-            >
-              {loading ? 'Registrando...' : 'Registrarse'}
-            </button>
-          </div>
+            <motion.div variants={item} className="pt-2">
+              <motion.button
+                type="submit"
+                disabled={loading}
+                whileTap={{ scale: 0.97 }}
+                className="btn-primary btn-shine w-full py-3 text-base"
+              >
+                {loading ? 'Registrando...' : (
+                  <>
+                    Registrarse
+                    <ArrowRight size={18} />
+                  </>
+                )}
+              </motion.button>
+            </motion.div>
 
-          <div className="text-center">
-            <p className="text-sm text-gray-600">
-              ¿Ya tienes cuenta?{' '}
-              <Link to="/login" className="font-medium text-blue-600 hover:text-blue-500">
-                Inicia sesión
-              </Link>
-            </p>
-          </div>
-        </form>
-      </div>
+            <motion.div variants={item} className="text-center">
+              <p className="text-sm text-slate-500">
+                ¿Ya tienes cuenta?{' '}
+                <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700 transition-colors">
+                  Inicia sesión
+                </Link>
+              </p>
+            </motion.div>
+          </form>
+        </motion.div>
+
+        <motion.div
+          variants={item}
+          className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400"
+        >
+          <ShieldCheck size={14} className="text-emerald-400" />
+          Tus datos están protegidos
+        </motion.div>
+      </motion.div>
     </div>
   );
 };

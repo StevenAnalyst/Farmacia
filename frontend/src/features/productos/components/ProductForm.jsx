@@ -60,69 +60,69 @@ const ProductForm = ({ initialData, onSubmit, onCancel }) => {
     <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Nombre *
           </label>
           <input
             {...register('nombre')}
             type="text"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           />
           {errors.nombre && (
-            <p className="text-sm text-red-600 mt-1">{errors.nombre.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.nombre.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Código de Barras
           </label>
           <input
             {...register('codigo_barras')}
             type="text"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           />
           {errors.codigo_barras && (
-            <p className="text-sm text-red-600 mt-1">{errors.codigo_barras.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.codigo_barras.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Precio *
           </label>
           <input
             {...register('precio')}
             type="number"
             step="0.01"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           />
           {errors.precio && (
-            <p className="text-sm text-red-600 mt-1">{errors.precio.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.precio.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Stock *
           </label>
           <input
             {...register('stock')}
             type="number"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           />
           {errors.stock && (
-            <p className="text-sm text-red-600 mt-1">{errors.stock.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.stock.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Categoría
           </label>
           <select
             {...register('categoria_id')}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           >
             <option value="">Sin categoría</option>
             {categorias.map(cat => (
@@ -132,36 +132,36 @@ const ProductForm = ({ initialData, onSubmit, onCancel }) => {
             ))}
           </select>
           {errors.categoria_id && (
-            <p className="text-sm text-red-600 mt-1">{errors.categoria_id.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.categoria_id.message}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="input-label">
             Fecha de Vencimiento
           </label>
           <input
             {...register('fecha_vencimiento')}
             type="date"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="input-field"
           />
           {errors.fecha_vencimiento && (
-            <p className="text-sm text-red-600 mt-1">{errors.fecha_vencimiento.message}</p>
+            <p className="text-sm text-rose-400 mt-1.5">{errors.fecha_vencimiento.message}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="input-label">
           Descripción
         </label>
         <textarea
           {...register('descripcion')}
           rows="3"
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="input-field"
         />
         {errors.descripcion && (
-          <p className="text-sm text-red-600 mt-1">{errors.descripcion.message}</p>
+          <p className="text-sm text-rose-400 mt-1.5">{errors.descripcion.message}</p>
         )}
       </div>
 
@@ -169,14 +169,14 @@ const ProductForm = ({ initialData, onSubmit, onCancel }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition"
+          className="btn-secondary"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition disabled:opacity-50"
+          className="btn-primary"
         >
           {loading ? 'Guardando...' : initialData ? 'Actualizar' : 'Crear'}
         </button>

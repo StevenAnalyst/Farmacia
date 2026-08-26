@@ -90,31 +90,31 @@ const VentaForm = ({ onSubmit, onCancel }) => {
   return (
     <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="input-label">
           Método de Pago
         </label>
         <select
           {...register('metodo_pago')}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+          className="input-field"
         >
           <option value="efectivo">Efectivo</option>
           <option value="tarjeta">Tarjeta de Crédito/Débito</option>
           <option value="transferencia">Transferencia Bancaria</option>
         </select>
         {errors.metodo_pago && (
-          <p className="text-sm text-red-600 mt-1">{errors.metodo_pago.message}</p>
+          <p className="text-sm text-rose-400 mt-1.5">{errors.metodo_pago.message}</p>
         )}
       </div>
 
       <div>
         <div className="flex justify-between items-center mb-2">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="input-label mb-0">
             Productos
           </label>
           <button
             type="button"
             onClick={() => append({ producto_id: '', cantidad: 1 })}
-            className="text-sm text-blue-600 hover:text-blue-800 flex items-center"
+            className="text-sm font-semibold text-emerald-400 hover:text-emerald-300 flex items-center transition-colors"
           >
             <Plus size={16} className="mr-1" />
             Agregar Producto
@@ -126,7 +126,7 @@ const VentaForm = ({ onSubmit, onCancel }) => {
             <div className="flex-1">
               <select
                 {...register(`detalles.${index}.producto_id`)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="input-field"
               >
                 <option value="">Seleccionar producto</option>
                 {productos.map(p => (
@@ -136,7 +136,7 @@ const VentaForm = ({ onSubmit, onCancel }) => {
                 ))}
               </select>
               {errors.detalles?.[index]?.producto_id && (
-                <p className="text-sm text-red-600 mt-1">Selecciona un producto</p>
+                <p className="text-sm text-rose-400 mt-1.5">Selecciona un producto</p>
               )}
             </div>
 
@@ -145,17 +145,17 @@ const VentaForm = ({ onSubmit, onCancel }) => {
                 {...register(`detalles.${index}.cantidad`)}
                 type="number"
                 min="1"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="input-field"
               />
               {errors.detalles?.[index]?.cantidad && (
-                <p className="text-sm text-red-600 mt-1">Cantidad válida</p>
+                <p className="text-sm text-rose-400 mt-1.5">Cantidad válida</p>
               )}
             </div>
 
             <button
               type="button"
               onClick={() => remove(index)}
-              className="text-red-600 hover:text-red-800 p-2"
+              className="btn-icon-danger"
               disabled={fields.length === 1}
             >
               <Trash2 size={20} />
@@ -163,14 +163,14 @@ const VentaForm = ({ onSubmit, onCancel }) => {
           </div>
         ))}
         {errors.detalles?.message && (
-          <p className="text-sm text-red-600">{errors.detalles.message}</p>
+          <p className="text-sm text-rose-400">{errors.detalles.message}</p>
         )}
       </div>
 
-      <div className="bg-gray-50 p-4 rounded-lg">
+      <div className="bg-emerald-500/10 border border-emerald-400/25 p-4 rounded-xl shadow-[0_0_30px_-15px_rgba(16,185,129,0.5)]">
         <div className="flex justify-between items-center">
-          <span className="text-lg font-semibold">Total:</span>
-          <span className="text-2xl font-bold text-green-600">${total.toFixed(2)}</span>
+          <span className="text-lg font-semibold text-slate-300">Total:</span>
+          <span className="text-2xl font-display font-bold text-emerald-400">${total.toFixed(2)}</span>
         </div>
       </div>
 
@@ -178,14 +178,14 @@ const VentaForm = ({ onSubmit, onCancel }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition"
+          className="btn-secondary"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={loading || total === 0}
-          className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition disabled:opacity-50"
+          className="btn-success"
         >
           {loading ? 'Procesando...' : 'Confirmar Venta'}
         </button>
